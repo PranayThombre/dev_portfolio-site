@@ -1,0 +1,351 @@
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about-section {
+    position: relative;
+}
+
+.about-dot {
+    color: var(--purple);
+}
+
+
+/* ---------- Main Layout ---------- */
+
+.about-journey-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 42px;
+    align-items: start;
+}
+
+.about-column {
+    min-width: 0;
+}
+
+
+/* ---------- Column Heading ---------- */
+
+.about-column-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.about-heading-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: rgba(139, 92, 246, .1);
+    color: var(--purple);
+    font-size: 1.35rem;
+}
+
+.about-subtitle {
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .09em;
+    color: var(--soft);
+}
+
+.about-column-heading h3 {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    color: var(--text);
+    margin: 5px 0 0;
+}
+
+
+/* ---------- Timeline ---------- */
+
+.about-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 22px;
+}
+
+.about-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient( to bottom, var(--purple), var(--line));
+}
+
+
+/* ---------- Cards ---------- */
+
+.about-card {
+    position: relative;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: visible;
+    transition: border-color .3s, box-shadow .3s, opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+
+.about-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 8px 35px rgba(124, 58, 237, .12);
+}
+
+
+/* Timeline Dot */
+
+.about-card::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -28px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--purple);
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 0 0 12px rgba(139, 92, 246, .45);
+    transition: background .3s, box-shadow .3s;
+}
+
+.about-card:hover::before {
+    background: var(--purple);
+    box-shadow: 0 0 18px rgba(139, 92, 246, .7);
+}
+
+
+/* ---------- Card Header ---------- */
+
+.about-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.about-score {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    background: rgba(139, 92, 246, .08);
+    color: var(--purple);
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+.about-role-label {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .09em;
+    color: var(--purple);
+}
+
+
+/* ---------- Currently Working Badge ---------- */
+
+.about-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid rgba(74, 222, 128, .22);
+    border-radius: 30px;
+    background: rgba(74, 222, 128, .07);
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: .6rem;
+}
+
+.about-current i {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+
+/* ---------- Degree / Job Title ---------- */
+
+.about-card h3 {
+    font-family: var(--display);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.5;
+    color: var(--text);
+    margin: 0 0 9px;
+}
+
+.about-organization {
+    font-size: .85rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--purple);
+    margin: 0 0 17px;
+}
+
+
+/* ---------- Date and Location ---------- */
+
+.about-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+}
+
+.about-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--soft);
+    font-family: var(--mono);
+    font-size: .68rem;
+    line-height: 1.5;
+}
+
+.about-meta svg {
+    flex-shrink: 0;
+    color: var(--purple);
+    font-size: .85rem;
+}
+
+
+/* ---------- Experience Responsibilities ---------- */
+
+.about-responsibilities {
+    list-style: none;
+    padding: 19px 0 0;
+    margin: 20px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.about-responsibilities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.85;
+}
+
+.about-responsibilities li svg {
+    color: var(--cyan);
+    flex-shrink: 0;
+    margin-top: 5px;
+    font-size: .85rem;
+}
+
+
+/* ---------- Technology Tags ---------- */
+
+.about-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+}
+
+.about-technologies span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(139, 92, 246, .06);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .65rem;
+    transition: color .2s, border-color .2s, background .2s;
+}
+
+.about-technologies span:hover {
+    color: var(--purple);
+    border-color: var(--line-strong);
+    background: rgba(139, 92, 246, .13);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+    .about-journey-grid {
+        grid-template-columns: 0.9fr 1.2fr;
+        gap: 25px;
+    }
+    .about-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 800px) {
+    .about-journey-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+    .about-column-heading {
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-journey-grid {
+        gap: 36px;
+    }
+    .about-card {
+        padding: 20px;
+    }
+    .about-timeline {
+        padding-left: 18px;
+        gap: 18px;
+    }
+    .about-card::before {
+        left: -24px;
+    }
+    .about-heading-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 1.15rem;
+    }
+    .about-column-heading h3 {
+        font-size: 1.15rem;
+    }
+    .about-card h3 {
+        font-size: 1rem;
+    }
+    .about-organization {
+        font-size: .8rem;
+    }
+    .about-responsibilities li {
+        font-size: .78rem;
+    }
+    .about-meta {
+        flex-direction: column;
+        gap: 9px;
+    }
+    .about-technologies {
+        gap: 6px;
+    }
+}

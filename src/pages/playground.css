@@ -1,0 +1,1480 @@
+/* ==========================================
+   DEVOPS PLAYGROUND
+========================================== */
+
+.playground-section {
+    position: relative;
+    --pipeline-error: #f87171;
+    --pipeline-warning: #fbbf24;
+    --pipeline-success: var(--green);
+}
+
+.playground-label {
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .09em;
+    color: var(--purple);
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   INTRODUCTION BANNER
+========================================== */
+
+.playground-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.playground-intro-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.playground-intro-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 17px;
+    background: rgba(139, 92, 246, .1);
+    color: var(--purple);
+    font-size: 2.5rem;
+}
+
+.playground-intro-content h3 {
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    letter-spacing: -.045em;
+    line-height: 1.5;
+    color: var(--text);
+    margin: 7px 0;
+}
+
+.playground-intro-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.75;
+}
+
+.playground-simulation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 30px;
+    background: rgba(139, 92, 246, .07);
+    color: var(--purple);
+    font-family: var(--mono);
+    font-size: .6rem;
+}
+
+.playground-simulation-badge i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 12px var(--purple);
+}
+
+
+/* ==========================================
+   MAIN DASHBOARD
+========================================== */
+
+.playground-section .playground-dashboard {
+    padding: clamp(20px, 3.5vw, 38px);
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: var(--shadow-lg);
+    min-width: 0;
+}
+
+.playground-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+}
+
+.playground-dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.playground-dashboard-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(139, 92, 246, .1);
+    color: var(--purple);
+    font-size: 1.4rem;
+}
+
+.playground-dashboard-title h3 {
+    margin: 0 0 7px;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    letter-spacing: -.035em;
+    color: var(--text);
+}
+
+.playground-dashboard-title span {
+    color: var(--soft);
+    font-family: var(--mono);
+    font-size: .66rem;
+}
+
+
+/* ==========================================
+   PIPELINE STATUS BADGES
+========================================== */
+
+.pipeline-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    font-family: var(--mono);
+    font-size: .68rem;
+    background: var(--bg2);
+    color: var(--muted);
+}
+
+.pipeline-status-badge i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.pipeline-status-badge.status-running {
+    color: var(--purple);
+    background: rgba(139, 92, 246, .1);
+    border-color: var(--line-strong);
+}
+
+.pipeline-status-badge.status-running i {
+    animation: pipelinePulse 1.5s infinite;
+}
+
+.pipeline-status-badge.status-success {
+    color: var(--green);
+    border-color: rgba(74, 222, 128, .3);
+    background: rgba(74, 222, 128, .07);
+}
+
+.pipeline-status-badge.status-failed {
+    color: var(--pipeline-error);
+    border-color: rgba(248, 113, 113, .3);
+    background: rgba(248, 113, 113, .07);
+}
+
+.pipeline-status-badge.status-stopped {
+    color: var(--pipeline-warning);
+    border-color: rgba(251, 191, 36, .3);
+    background: rgba(251, 191, 36, .07);
+}
+
+@keyframes pipelinePulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .35;
+    }
+}
+
+
+/* ==========================================
+   EXECUTION SCENARIOS
+========================================== */
+
+.playground-scenario-section {
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.playground-scenario-heading {
+    margin-bottom: 16px;
+}
+
+.playground-scenario-heading p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.playground-scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.scenario-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg2);
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+
+.scenario-button>svg {
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 1.5rem;
+}
+
+.scenario-button>div {
+    min-width: 0;
+}
+
+.scenario-button strong {
+    display: block;
+    color: var(--text);
+    font-size: .82rem;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.scenario-button span {
+    display: block;
+    font-size: .7rem;
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+.scenario-button:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+}
+
+.scenario-button.scenario-active {
+    border-color: var(--green);
+    background: rgba(74, 222, 128, .055);
+}
+
+.scenario-failure>svg {
+    color: var(--pipeline-error);
+}
+
+.scenario-failure.scenario-active {
+    border-color: var(--pipeline-error);
+    background: rgba(248, 113, 113, .055);
+}
+
+.scenario-button:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+
+/* ==========================================
+   PIPELINE METRICS
+========================================== */
+
+.playground-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.pipeline-metric {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg2);
+}
+
+.pipeline-metric>svg {
+    flex-shrink: 0;
+    color: var(--purple);
+    font-size: 1.3rem;
+}
+
+.pipeline-metric span {
+    display: block;
+    color: var(--soft);
+    font-size: .66rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.pipeline-metric strong {
+    display: block;
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.pipeline-progress-section {
+    margin-bottom: 32px;
+}
+
+.pipeline-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.pipeline-progress-heading span {
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.pipeline-progress-heading strong {
+    color: var(--purple);
+    font-family: var(--mono);
+    font-size: .75rem;
+}
+
+.pipeline-progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    border-radius: 30px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.pipeline-progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 30px;
+    background: var(--grad);
+    transition: width .6s cubic-bezier(.22, 1, .36, 1), background .3s;
+    overflow: hidden;
+}
+
+.pipeline-progress-fill.progress-running::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 90deg, transparent, rgba(255, 255, 255, .35), transparent);
+    animation: pipelineProgressShine 2s linear infinite;
+}
+
+.pipeline-progress-fill.progress-success {
+    background: var(--green);
+}
+
+.pipeline-progress-fill.progress-failed {
+    background: var(--pipeline-error);
+}
+
+.pipeline-progress-fill.progress-stopped {
+    background: var(--pipeline-warning);
+}
+
+@keyframes pipelineProgressShine {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+
+/* ==========================================
+   PIPELINE STAGE GRID
+========================================== */
+
+.playground-pipeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.playground-pipeline-heading>span:last-child {
+    font-family: var(--mono);
+    color: var(--soft);
+    font-size: .6rem;
+}
+
+.playground-pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================
+   INDIVIDUAL PIPELINE STAGE
+========================================== */
+
+.pipeline-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--bg2);
+    transition: border-color .35s, background .35s, box-shadow .35s, transform .35s;
+    overflow: hidden;
+}
+
+.pipeline-stage:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+}
+
+
+/* Stage Top Accent */
+
+.pipeline-stage::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15px;
+    right: 15px;
+    height: 2px;
+    background: linear-gradient( 90deg, transparent, var(--stage-color), transparent);
+    opacity: .3;
+}
+
+
+/* Stage Header */
+
+.pipeline-stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.pipeline-stage-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(139, 92, 246, .065);
+    color: var(--stage-color);
+    font-size: 1.55rem;
+    transition: transform .3s;
+}
+
+.pipeline-stage:hover .pipeline-stage-icon {
+    transform: scale(1.08);
+}
+
+.pipeline-stage-number {
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--soft);
+    opacity: .75;
+}
+
+
+/* Stage Content */
+
+.pipeline-stage-content {
+    flex: 1;
+}
+
+.pipeline-stage-content h4 {
+    color: var(--text);
+    font-family: var(--display);
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -.025em;
+    margin: 0 0 7px;
+}
+
+.pipeline-stage-tool {
+    display: block;
+    color: var(--purple);
+    font-family: var(--mono);
+    font-size: .65rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.pipeline-stage-content p {
+    color: var(--muted);
+    font-size: .73rem;
+    line-height: 1.75;
+    margin: 12px 0 20px;
+}
+
+
+/* Stage Footer */
+
+.pipeline-stage-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.pipeline-stage-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: .65rem;
+    color: var(--soft);
+}
+
+.pipeline-stage-status svg {
+    font-size: .9rem;
+    flex-shrink: 0;
+}
+
+.pipeline-stage-duration {
+    font-family: var(--mono);
+    font-size: .62rem;
+    color: var(--soft);
+}
+
+
+/* ==========================================
+   PIPELINE STAGE STATES
+========================================== */
+
+.pipeline-stage.stage-running {
+    border-color: var(--purple);
+    background: rgba(139, 92, 246, .07);
+    box-shadow: 0 0 25px rgba(139, 92, 246, .12);
+    animation: activeStagePulse 2s infinite;
+}
+
+.pipeline-stage.stage-running::before {
+    opacity: 1;
+}
+
+.pipeline-stage.stage-running .pipeline-stage-status {
+    color: var(--purple);
+}
+
+.pipeline-stage.stage-success {
+    border-color: rgba(74, 222, 128, .32);
+    background: rgba(74, 222, 128, .035);
+}
+
+.pipeline-stage.stage-success .pipeline-stage-status {
+    color: var(--green);
+}
+
+.pipeline-stage.stage-success::before {
+    background: var(--green);
+    opacity: .6;
+}
+
+.pipeline-stage.stage-failed {
+    border-color: var(--pipeline-error);
+    background: rgba(248, 113, 113, .06);
+}
+
+.pipeline-stage.stage-failed .pipeline-stage-status {
+    color: var(--pipeline-error);
+}
+
+.pipeline-stage.stage-failed::before {
+    background: var(--pipeline-error);
+    opacity: 1;
+}
+
+.pipeline-stage.stage-stopped {
+    border-color: var(--pipeline-warning);
+}
+
+.pipeline-stage.stage-stopped .pipeline-stage-status {
+    color: var(--pipeline-warning);
+}
+
+.pipeline-stage.stage-skipped {
+    opacity: .55;
+}
+
+.pipeline-spinner {
+    animation: pipelineSpin 1s linear infinite;
+}
+
+@keyframes pipelineSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes activeStagePulse {
+    0%,
+    100% {
+        box-shadow: 0 0 12px rgba(139, 92, 246, .10);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(139, 92, 246, .23);
+    }
+}
+
+
+/* ==========================================
+   PREMIUM TERMINAL CONSOLE
+========================================== */
+
+.playground-terminal {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid rgba(167, 139, 250, .22);
+    border-radius: 15px;
+    background: #070b14;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+    color-scheme: dark;
+}
+
+
+/* Terminal Header */
+
+.playground-terminal-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 14px 18px;
+    background: #101624;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.playground-terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.playground-terminal-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.playground-terminal-dots i:nth-child(2) {
+    background: #febc2e;
+}
+
+.playground-terminal-dots i:nth-child(3) {
+    background: #28c840;
+}
+
+.playground-terminal-header>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a1aec6;
+    font-family: var(--mono);
+    font-size: .65rem;
+}
+
+.playground-terminal-header svg {
+    color: #a78bfa;
+}
+
+.playground-terminal-header .terminal-live-label {
+    margin-left: auto;
+    font-size: .55rem;
+    letter-spacing: .08em;
+    color: #a78bfa;
+}
+
+
+/* Terminal Content */
+
+.playground-terminal-body {
+    height: 300px;
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: var(--mono);
+    font-size: .73rem;
+    line-height: 1.9;
+    scrollbar-width: thin;
+    scrollbar-color: #3b3357 #070b14;
+}
+
+.pipeline-log {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.pipeline-log.log-command {
+    color: #c4b5fd;
+}
+
+.pipeline-log.log-info {
+    color: #a1aec6;
+}
+
+.pipeline-log.log-muted {
+    color: #8490aa;
+}
+
+.pipeline-log.log-stage {
+    color: #67e8f9;
+    font-weight: 500;
+}
+
+.pipeline-log.log-success {
+    color: #4ade80;
+}
+
+.pipeline-log.log-error {
+    color: #f87171;
+}
+
+.pipeline-log.log-warning {
+    color: #fbbf24;
+}
+
+
+/* Terminal Cursor */
+
+.pipeline-terminal-cursor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: #a78bfa;
+}
+
+.pipeline-terminal-cursor span {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: #a78bfa;
+    animation: pipelineCursorBlink 1s steps(2) infinite;
+}
+
+@keyframes pipelineCursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   PIPELINE EXECUTION RESULT
+========================================== */
+
+.pipeline-result {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-top: 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    animation: playgroundResultEnter .4s ease both;
+}
+
+.pipeline-result-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .04);
+    font-size: 1.55rem;
+}
+
+.pipeline-result h4 {
+    margin: 0 0 7px;
+    font-family: var(--display);
+    font-size: .95rem;
+    letter-spacing: -.02em;
+    line-height: 1.5;
+}
+
+.pipeline-result p {
+    color: var(--muted);
+    font-size: .79rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.pipeline-result.result-success {
+    border-color: rgba(74, 222, 128, .3);
+    background: rgba(74, 222, 128, .06);
+    color: var(--green);
+}
+
+.pipeline-result.result-failed {
+    border-color: rgba(248, 113, 113, .3);
+    background: rgba(248, 113, 113, .06);
+    color: var(--pipeline-error);
+}
+
+.pipeline-result.result-stopped {
+    border-color: rgba(251, 191, 36, .3);
+    background: rgba(251, 191, 36, .06);
+    color: var(--pipeline-warning);
+}
+
+@keyframes playgroundResultEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   PLAYGROUND CONTROLS
+========================================== */
+
+.playground-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.playground-controls .button {
+    min-height: 48px;
+}
+
+.playground-run-button {
+    flex: 1;
+}
+
+.playground-controls button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.playground-controls button:disabled::before {
+    display: none;
+}
+
+
+/* ==========================================
+   SIMULATION DISCLAIMER
+========================================== */
+
+.playground-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 0 0;
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.playground-disclaimer svg {
+    flex-shrink: 0;
+    color: var(--purple);
+    font-size: .95rem;
+    margin-top: 3px;
+}
+
+.playground-disclaimer p {
+    margin: 0;
+    font-size: .72rem;
+    color: var(--soft);
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   INFRASTRUCTURE FOUNDATION
+========================================== */
+
+.playground-infrastructure {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.playground-infrastructure-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 15px;
+    background: rgba(139, 92, 246, .08);
+    color: var(--purple);
+    font-size: 1.7rem;
+}
+
+.playground-infrastructure h3 {
+    margin: 9px 0 12px;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    letter-spacing: -.035em;
+    color: var(--text);
+}
+
+.playground-infrastructure p {
+    margin: 0;
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.playground-infra-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.playground-infra-tags span {
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(139, 92, 246, .06);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .65rem;
+}
+
+
+/* ==========================================
+   ENGINEERING PRINCIPLES
+========================================== */
+
+.playground-principles-heading {
+    margin-top: 65px;
+    margin-bottom: 25px;
+}
+
+.playground-principles-heading h3 {
+    margin: 12px 0;
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: -.045em;
+    color: var(--text);
+}
+
+.playground-principles-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.playground-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.playground-principle-card {
+    padding: 24px;
+    min-width: 0;
+}
+
+.playground-principle-icon {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: rgba(139, 92, 246, .08);
+    color: var(--principle-color);
+    font-size: 1.5rem;
+    transition: transform .25s;
+}
+
+.playground-principle-card:hover .playground-principle-icon {
+    transform: translateY(-3px) rotate(-5deg);
+}
+
+.playground-principle-card h4 {
+    font-family: var(--display);
+    color: var(--text);
+    font-size: .95rem;
+    letter-spacing: -.025em;
+    line-height: 1.5;
+    margin: 0 0 11px;
+}
+
+.playground-principle-card p {
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.85;
+    margin: 0;
+}
+
+
+/* ==========================================
+   GITHUB PROJECT BANNER
+========================================== */
+
+.playground-github-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 28px;
+    margin-top: 25px;
+}
+
+.playground-github-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    flex: 1;
+}
+
+.playground-github-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: rgba(139, 92, 246, .08);
+    color: var(--purple);
+    font-size: 1.8rem;
+}
+
+.playground-github-content h3 {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    letter-spacing: -.035em;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.playground-github-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.8;
+}
+
+.playground-github-banner .button {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   LIGHT THEME SUPPORT
+========================================== */
+
+[data-theme="light"] .playground-section {
+    --pipeline-error: #b91c1c;
+    --pipeline-warning: #a16207;
+}
+
+[data-theme="light"] .pipeline-stage,
+[data-theme="light"] .pipeline-metric,
+[data-theme="light"] .scenario-button {
+    background: #f8f9fc;
+}
+
+[data-theme="light"] .pipeline-stage.stage-running {
+    background: #f3efff;
+    border-color: var(--purple);
+}
+
+[data-theme="light"] .pipeline-stage.stage-success {
+    background: #f0fdf4;
+    border-color: rgba(21, 128, 61, .3);
+}
+
+[data-theme="light"] .pipeline-stage.stage-failed {
+    background: #fef2f2;
+    border-color: var(--pipeline-error);
+}
+
+[data-theme="light"] .scenario-button.scenario-active {
+    background: #f0fdf4;
+}
+
+[data-theme="light"] .scenario-failure.scenario-active {
+    background: #fef2f2;
+}
+
+[data-theme="light"] .playground-terminal {
+    box-shadow: 0 15px 35px rgba(30, 41, 59, .12);
+}
+
+
+/* Darker icon colors for light theme visibility */
+
+[data-theme="light"] .pipeline-stage-icon {
+    color: var(--purple);
+}
+
+[data-theme="light"] .playground-principle-icon {
+    color: var(--purple);
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .playground-pipeline-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .playground-principles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pipeline-metric {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 850px) {
+    .playground-pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .playground-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .playground-github-banner {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .playground-github-banner .button {
+        align-self: flex-start;
+    }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 640px) {
+    .playground-intro {
+        padding: 20px;
+        gap: 18px;
+    }
+    .playground-intro-content {
+        align-items: flex-start;
+        gap: 13px;
+    }
+    .playground-intro-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        font-size: 1.7rem;
+    }
+    .playground-label {
+        font-size: .58rem;
+    }
+    .playground-intro-content h3 {
+        font-size: 1.1rem;
+    }
+    .playground-intro-content p {
+        font-size: .76rem;
+    }
+    .playground-section .playground-dashboard {
+        padding: 18px;
+        border-radius: 18px;
+    }
+    .playground-dashboard-title {
+        gap: 10px;
+    }
+    .playground-dashboard-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 1.1rem;
+    }
+    .playground-dashboard-title h3 {
+        font-size: 1.05rem;
+    }
+    .playground-dashboard-title span {
+        font-size: .56rem;
+    }
+    .pipeline-status-badge {
+        font-size: .6rem;
+    }
+    .playground-scenarios {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .scenario-button {
+        padding: 15px;
+    }
+    .playground-metrics {
+        gap: 8px;
+    }
+    .pipeline-metric {
+        padding: 14px 11px;
+        gap: 9px;
+    }
+    .pipeline-metric>svg {
+        font-size: 1.05rem;
+    }
+    .pipeline-metric strong {
+        font-size: 1.15rem;
+    }
+    .pipeline-metric span {
+        font-size: .6rem;
+    }
+    .playground-pipeline-grid {
+        gap: 9px;
+    }
+    .pipeline-stage {
+        padding: 13px;
+        border-radius: 12px;
+    }
+    .pipeline-stage-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.25rem;
+    }
+    .pipeline-stage-top {
+        margin-bottom: 15px;
+    }
+    .pipeline-stage-content h4 {
+        font-size: .78rem;
+    }
+    .pipeline-stage-tool {
+        font-size: .57rem;
+    }
+    .pipeline-stage-content p {
+        font-size: .67rem;
+        margin-bottom: 16px;
+    }
+    .pipeline-stage-status {
+        font-size: .57rem;
+    }
+    .pipeline-stage-duration {
+        font-size: .55rem;
+    }
+    .playground-terminal-header {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+    .playground-terminal-dots {
+        gap: 4px;
+    }
+    .playground-terminal-dots i {
+        width: 7px;
+        height: 7px;
+    }
+    .playground-terminal-header>span {
+        font-size: .55rem;
+    }
+    .playground-terminal-header .terminal-live-label {
+        display: none;
+    }
+    .playground-terminal-body {
+        height: 260px;
+        padding: 14px;
+        font-size: .64rem;
+    }
+    .playground-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .playground-controls .playground-run-button {
+        grid-column: 1 / -1;
+    }
+    .playground-controls .button {
+        width: 100%;
+        min-width: 0;
+        font-size: .76rem;
+    }
+    .pipeline-result {
+        align-items: flex-start;
+        padding: 15px;
+        gap: 11px;
+    }
+    .pipeline-result-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+    }
+    .pipeline-result h4 {
+        font-size: .85rem;
+    }
+    .pipeline-result p {
+        font-size: .73rem;
+    }
+    .playground-infrastructure {
+        padding: 20px;
+        gap: 13px;
+    }
+    .playground-infrastructure-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 1.2rem;
+    }
+    .playground-infrastructure h3 {
+        font-size: 1rem;
+    }
+    .playground-infrastructure p {
+        font-size: .76rem;
+    }
+    .playground-principles-heading {
+        margin-top: 45px;
+    }
+    .playground-principles-grid {
+        gap: 10px;
+    }
+    .playground-principle-card {
+        padding: 17px;
+    }
+    .playground-principle-icon {
+        width: 39px;
+        height: 39px;
+        font-size: 1.2rem;
+    }
+    .playground-principle-card h4 {
+        font-size: .83rem;
+    }
+    .playground-principle-card p {
+        font-size: .72rem;
+    }
+    .playground-github-banner {
+        padding: 20px;
+    }
+    .playground-github-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .playground-github-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.3rem;
+    }
+    .playground-github-content h3 {
+        font-size: .95rem;
+    }
+    .playground-github-banner .button {
+        width: 100%;
+        font-size: .75rem;
+    }
+}
+
+
+/* ==========================================
+   VERY SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 380px) {
+    .playground-pipeline-grid {
+        grid-template-columns: 1fr;
+    }
+    .playground-principles-grid {
+        grid-template-columns: 1fr;
+    }
+    .playground-section .playground-dashboard {
+        padding: 14px;
+    }
+    .pipeline-stage-content h4 {
+        font-size: .9rem;
+    }
+    .pipeline-stage-content p {
+        font-size: .75rem;
+    }
+    .pipeline-stage-tool {
+        font-size: .65rem;
+    }
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.playground-section button:focus-visible,
+.playground-section a:focus-visible,
+.playground-terminal-body:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playground-section *,
+    .playground-section *::before,
+    .playground-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .pipeline-stage:hover,
+    .scenario-button:hover,
+    .pipeline-stage:hover .pipeline-stage-icon {
+        transform: none;
+    }
+}

@@ -1,0 +1,672 @@
+/* ==========================================
+   PREMIUM SKILLS SECTION
+========================================== */
+
+.skills-section {
+    position: relative;
+}
+
+
+/* ==========================================
+   SKILLS OVERVIEW BANNER
+========================================== */
+
+.skills-overview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 30px;
+    margin-bottom: 30px;
+    isolation: isolate;
+}
+
+.skills-overview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient( ellipse at 0% 0%, rgba(139, 92, 246, .18), transparent 60%);
+}
+
+.skills-overview-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.skills-overview-icon {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    border: 1px solid var(--line-strong);
+    background: rgba(139, 92, 246, .1);
+    color: var(--purple);
+    font-size: 2rem;
+    box-shadow: 0 0 30px rgba(139, 92, 246, .1);
+}
+
+.skills-overview-label {
+    font-family: var(--mono);
+    font-size: .64rem;
+    letter-spacing: .08em;
+    color: var(--purple);
+}
+
+.skills-overview-content h3 {
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    letter-spacing: -.045em;
+    color: var(--text);
+    margin: 9px 0;
+}
+
+.skills-overview-content p {
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ---------- Overview Statistics ---------- */
+
+.skills-overview-stats {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.skills-overview-stat {
+    min-width: 100px;
+}
+
+.skills-overview-stat+.skills-overview-stat {
+    border-left: 1px solid var(--line);
+    padding-left: 30px;
+}
+
+.skills-overview-stat strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -.06em;
+    background: var(--grad);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.skills-overview-stat span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: .64rem;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   FILTER TOOLBAR
+========================================== */
+
+.skills-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.skill-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.skill-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(139, 92, 246, .04);
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.skill-filter-button svg {
+    font-size: .95rem;
+}
+
+.skill-filter-button:hover {
+    color: var(--purple);
+    border-color: var(--line-strong);
+    background: rgba(139, 92, 246, .1);
+    transform: translateY(-2px);
+}
+
+.skill-filter-button.filter-active {
+    color: #ffffff;
+    border-color: transparent;
+    background: linear-gradient( 110deg, #8b5cf6, #6d3fd0, #4f46e5);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, .28);
+}
+
+.skill-filter-button:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 4px;
+}
+
+.skills-result-count {
+    font-family: var(--mono);
+    font-size: .68rem;
+    color: var(--soft);
+}
+
+
+/* ==========================================
+   SKILL CARDS GRID
+========================================== */
+
+.premium-skill-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+
+/* ---------- Individual Category Card ---------- */
+
+.premium-skill-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    overflow: hidden;
+    animation: skillCardEnter .55s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--card-delay, 0ms);
+    transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+@keyframes skillCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Top Gradient Accent Line */
+
+.premium-skill-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25px;
+    right: 25px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient( 90deg, transparent, var(--accent), transparent);
+    opacity: .5;
+    transition: opacity .3s ease;
+}
+
+.premium-skill-card:hover::after {
+    opacity: 1;
+}
+
+.premium-skill-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 12px 45px rgba(124, 58, 237, .12);
+}
+
+
+/* ==========================================
+   CARD HEADER
+========================================== */
+
+.skill-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.skill-category-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--accent);
+    background: rgba(139, 92, 246, .1);
+    border: 1px solid var(--line);
+    font-size: 1.4rem;
+    transition: transform .3s ease;
+}
+
+.premium-skill-card:hover .skill-category-icon {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.skill-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-category-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.skill-card-info h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.skill-card-count {
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    letter-spacing: -.05em;
+    color: var(--soft);
+    opacity: .65;
+}
+
+.skill-card-description {
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.8;
+}
+
+.skill-card-divider {
+    height: 1px;
+    margin-bottom: 20px;
+    background: var(--line);
+}
+
+
+/* ==========================================
+   TECHNOLOGY LOGO GRID
+========================================== */
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    align-content: start;
+    flex: 1;
+}
+
+
+/* ---------- Individual Technology Tile ---------- */
+
+.technology-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    min-height: 105px;
+    min-width: 0;
+    padding: 15px 7px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(7, 5, 13, .32);
+    animation: technologyEnter .4s ease both;
+    animation-delay: var(--item-delay, 0ms);
+    transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+@keyframes technologyEnter {
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.technology-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--tech-color);
+    background: rgba(139, 92, 246, .09);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+}
+
+.technology-icon {
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    color: var(--tech-color);
+    transition: transform .3s ease;
+}
+
+.technology-item:hover .technology-icon {
+    transform: scale(1.16);
+}
+
+.technology-name {
+    font-family: Manrope, sans-serif;
+    font-size: .69rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    transition: color .25s ease;
+}
+
+.technology-item:hover .technology-name {
+    color: var(--text);
+}
+
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.skill-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.skill-card-footer>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: .61rem;
+    color: var(--soft);
+}
+
+.skill-card-footer i {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* ==========================================
+   GITHUB BOTTOM BANNER
+========================================== */
+
+.skills-bottom-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.skills-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.skills-github-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: rgba(139, 92, 246, .08);
+    color: var(--purple);
+    font-size: 1.7rem;
+}
+
+.skills-banner-left h3 {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    letter-spacing: -.03em;
+    color: var(--text);
+    margin: 0 0 8px;
+}
+
+.skills-banner-left p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+.skills-bottom-banner .button {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   PRESERVE EXISTING PROJECT TECHNOLOGY TAGS
+========================================== */
+
+
+/* Your old skill.css also styled project-stack.
+   Keep this block so Projects remain unchanged. */
+
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-stack span {
+    border: 1px solid var(--line);
+    background: rgba(167, 139, 250, .07);
+    color: var(--muted);
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: .7rem;
+}
+
+
+/* ==========================================
+   LIGHT THEME SUPPORT
+========================================== */
+
+[data-theme="light"] .technology-item {
+    background: rgba(255, 255, 255, .85);
+    border-color: var(--line);
+}
+
+[data-theme="light"] .technology-item:hover {
+    background: #f5f0ff;
+    border-color: var(--tech-color);
+    box-shadow: 0 8px 25px rgba(109, 40, 217, .08);
+}
+
+[data-theme="light"] .skills-overview::before {
+    background: radial-gradient( ellipse at 0% 0%, rgba(139, 92, 246, .1), transparent 60%);
+}
+
+[data-theme="light"] .skill-category-icon {
+    background: rgba(124, 58, 237, .06);
+}
+
+[data-theme="light"] .technology-name {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+    .technology-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .premium-skill-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 800px) {
+    .premium-skill-groups {
+        grid-template-columns: 1fr;
+    }
+    .technology-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .skills-overview {
+        padding: 24px;
+    }
+    .skills-overview-stats {
+        width: 100%;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 640px) {
+    .skills-overview {
+        padding: 20px;
+    }
+    .skills-overview-content {
+        gap: 14px;
+    }
+    .skills-overview-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
+    }
+    .skills-overview-label {
+        font-size: .54rem;
+    }
+    .skills-overview-stat strong {
+        font-size: 1.9rem;
+    }
+    .skill-filters {
+        gap: 7px;
+    }
+    .skill-filter-button {
+        padding: 9px 12px;
+        font-size: .67rem;
+    }
+    .skill-filter-button svg {
+        font-size: .8rem;
+    }
+    .premium-skill-card {
+        padding: 20px;
+    }
+    .technology-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .technology-item {
+        min-height: 94px;
+        padding: 12px 6px;
+        gap: 9px;
+    }
+    .technology-icon {
+        font-size: 1.7rem;
+    }
+    .technology-name {
+        font-size: .65rem;
+    }
+    .skill-card-info h3 {
+        font-size: .95rem;
+    }
+    .skill-category-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 1.2rem;
+    }
+    .skill-card-count {
+        font-size: 1.3rem;
+    }
+    .skills-bottom-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+    .skills-bottom-banner .button {
+        width: 100%;
+    }
+    .skills-banner-left {
+        align-items: flex-start;
+        gap: 13px;
+    }
+    .skills-github-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .technology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .skills-overview-stats {
+        gap: 15px;
+    }
+    .skills-overview-stat+.skills-overview-stat {
+        padding-left: 15px;
+    }
+}
+
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-skill-card,
+    .technology-item {
+        animation: none;
+    }
+    .technology-item:hover,
+    .technology-item:hover .technology-icon,
+    .premium-skill-card:hover .skill-category-icon {
+        transform: none;
+    }
+}
