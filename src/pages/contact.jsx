@@ -34,7 +34,7 @@ export default function Contact() {
 
     try {
       await emailjs.sendForm(
-        "service_913fo1t",
+        "service_84ya0sq",
         "template_2pxhkac",
         form,
         "63V66jHLLEbGjsSj0",
