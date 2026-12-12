@@ -1,14 +1,27 @@
-import React, { useEffect, useRef,useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import {
-  FiArrowUpRight, FiArrowDown, FiGithub, FiLinkedin, FiMail, FiMenu, FiX,
-  FiDownload, FiCode, FiCloud, FiLayers, FiTerminal, FiSend,FiSun,FiMoon
+  FiArrowUpRight,
+  FiArrowDown,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiMenu,
+  FiX,
+  FiDownload,
+  FiCode,
+  FiCloud,
+  FiLayers,
+  FiTerminal,
+  FiSend,
+  FiSun,
+  FiMoon,
 } from "react-icons/fi";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
-import { PROFILE, TYPED_ROLES, marqueeItems,  navItems } from "./portfolioData";
+import { PROFILE, TYPED_ROLES, marqueeItems, navItems } from "./portfolioData";
 import { useReveal, useTyped, useActiveSection } from "./shared";
 import About from "./pages/about";
 import Skills from "./pages/skill";
@@ -33,7 +46,7 @@ function Navbar({ active, theme, toggleTheme }) {
           pranay<span>.</span>dev
         </a>
 
-                <button
+        <button
           type="button"
           className="theme-toggle"
           onClick={toggleTheme}
@@ -92,9 +105,7 @@ function Hero() {
           Open to internships &amp; entry-level opportunities
         </div>
 
-        <p className="hero-kicker">
-          HELLO, I'M {PROFILE.name.toUpperCase()}
-        </p>
+        <p className="hero-kicker">HELLO, I'M {PROFILE.name.toUpperCase()}</p>
 
         <h1>
           Building <span>Applications.</span>
@@ -110,10 +121,9 @@ function Hero() {
         </p>
 
         <p className="hero-description">
-          Computer Engineering graduate with 
-          two live full-stack apps and hands-on AWS, Kubernetes and Terraform
-          projects. I build useful products and the pipelines that deliver
-          them.
+          Computer Engineering graduate with two live full-stack apps and
+          hands-on AWS, Kubernetes and Terraform projects. I build useful
+          products and the pipelines that deliver them.
         </p>
 
         <div className="hero-actions">
@@ -132,7 +142,9 @@ function Hero() {
 
           <a
             className="button button-ghost"
-            href={`mailto:${PROFILE.email}?subject=Opportunity for Pranay`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent("Job Opportunity - Pranay Thombre")}`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Hire me <FiSend />
           </a>
@@ -145,7 +157,11 @@ function Hero() {
           <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
             <FiLinkedin /> LinkedIn
           </a>
-          <a href={`mailto:${PROFILE.email}`}>
+          <a
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent("Contact - Pranay Thombre")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FiMail /> Email
           </a>
         </div>
@@ -226,8 +242,6 @@ function Marquee() {
   );
 }
 
-
-
 // ==========================================
 // MAIN APP
 // ==========================================
@@ -238,7 +252,7 @@ export default function App() {
   const glowRef = useRef(null);
   const active = useActiveSection(SECTION_IDS);
 
-    const [theme, setTheme] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("theme") || "dark";
     } catch {
@@ -308,13 +322,17 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#home">pranay<span>.</span>dev</a>
+        <a className="brand" href="#home">
+          pranay<span>.</span>dev
+        </a>
         <p>Designed &amp; developed by {PROFILE.name}</p>
         <span>© {new Date().getFullYear()} · Built with React</span>
       </footer>
 
       <ToastContainer position="bottom-right" theme={theme} />
-      <a className="back-top" href="#home" aria-label="Back to top">↑</a>
+      <a className="back-top" href="#home" aria-label="Back to top">
+        ↑
+      </a>
     </div>
   );
 }
