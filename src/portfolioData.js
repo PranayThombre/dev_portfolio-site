@@ -7,10 +7,10 @@ import { FiCode, FiBriefcase, FiCloud, FiLayers, FiServer, FiGitBranch, FiActivi
 
 export const PROFILE = {
     name: "Pranay Thombre",
-    email: "pranaythombre05@gmail.com",
+    email: "pranaythombre.dev@gmail.com",
     github: "https://github.com/PranayThombre",
     linkedin: "https://www.linkedin.com/in/pranay-thombre-4a2595243/",
-    resume: "/Pranay_Thombre_Resume.pdf",
+    resume: "/Pranay_Thombre_dev_resume.pdf",
 };
 
 export const TYPED_ROLES = [
