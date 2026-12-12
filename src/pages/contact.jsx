@@ -125,7 +125,7 @@ export default function Contact() {
         <div className="contact-copy reveal">
 
           <span className="contact-mini-label">
-            // LET'S CONNECT
+            {"// LET'S CONNECT"}
           </span>
 
           <h3>

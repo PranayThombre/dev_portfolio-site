@@ -93,7 +93,7 @@ const About = () => {
 
             <div className="section-heading reveal">
                 <span className="eyebrow">
-                    // ABOUT ME
+                     {"// ABOUT ME"}
                 </span>
 
                 <h2>
