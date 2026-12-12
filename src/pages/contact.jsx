@@ -29,24 +29,19 @@ export default function Contact() {
     if (sending) return;
 
     const form = event.currentTarget;
-
     setSending(true);
 
     try {
-      await emailjs.sendForm(
-        "service_84ya0sq",
-        "template_2pxhkac",
-        form,
-        "63V66jHLLEbGjsSj0",
-      );
+      await emailjs.sendForm("service_84ya0sq", "template_2pxhkac", form, {
+        publicKey: "63V66jHLLEbGjsSj0",
+      });
 
       toast.success("Message sent successfully!");
-
       form.reset();
     } catch (error) {
-      toast.error("Unable to send the message. Please email me directly.");
+      console.error("EmailJS error:", error.status, error.text);
 
-      console.error("EmailJS error:", error);
+      toast.error(error.text || "Unable to send message. Please try again.");
     } finally {
       setSending(false);
     }
