@@ -629,114 +629,77 @@ export default function Playground() {
     // AUTOMATIC PIPELINE EXECUTION
     // ======================================
 
-    useEffect(() => {
+   
+useEffect(() => {
+    if (!isRunning) return undefined;
 
-        if (!isRunning) return undefined;
+    const currentStage = pipelineStages[run.current];
 
-        const currentStage = pipelineStages[run.current];
+    if (!currentStage) return undefined;
 
-        if (!currentStage) return undefined;
+    const currentIndex = run.current;
 
+    const timer = setTimeout(() => {
+        setRun((previous) => {
+            if (
+                previous.status !== "running" ||
+                previous.current !== currentIndex
+            ) {
+                return previous;
+            }
 
-        const timer = setTimeout(() => {
-
-            setRun((previous) => {
-
-                if (
-                    previous.status !== "running" ||
-                    previous.current !== run.current
-                ) {
-                    return previous;
-                }
-
-
-                // Simulate security gate failure.
-
-                if (
-                    scenario === "failure" &&
-                    currentStage.id === "image-scan"
-                ) {
-
-                    const finishedAt = Date.now();
-
-                    return {
-                        ...previous,
-                        status: "failed",
-                        finishedAt,
-                        elapsed: Math.floor(
-                            (finishedAt - previous.startedAt) / 1000
-                        )
-                    };
-                }
-
-
-                // Complete the pipeline.
-
-                if (
-                    previous.current === pipelineStages.length - 1
-                ) {
-
-                    const finishedAt = Date.now();
-
-                    return {
-                        ...previous,
-                        status: "success",
-                        finishedAt,
-                        elapsed: Math.floor(
-                            (finishedAt - previous.startedAt) / 1000
-                        )
-                    };
-                }
-
-
-                // Move to the next stage.
+            // Simulate security gate failure.
+            if (
+                scenario === "failure" &&
+                currentStage.id === "image-scan"
+            ) {
+                const finishedAt = Date.now();
 
                 return {
                     ...previous,
-                    current: previous.current + 1
+                    status: "failed",
+                    finishedAt,
+                    elapsed: Math.floor(
+                        (finishedAt - previous.startedAt) / 1000
+                    )
                 };
+            }
 
-            });
+            // Complete the pipeline.
+            if (
+                previous.current === pipelineStages.length - 1
+            ) {
+                const finishedAt = Date.now();
 
-        }, currentStage.duration);
+                return {
+                    ...previous,
+                    status: "success",
+                    finishedAt,
+                    elapsed: Math.floor(
+                        (finishedAt - previous.startedAt) / 1000
+                    )
+                };
+            }
 
+            // Move to the next stage.
+            return {
+                ...previous,
+                current: previous.current + 1
+            };
+        });
+    }, currentStage.duration);
 
-        return () => clearTimeout(timer);
+    return () => clearTimeout(timer);
 
-    }, [isRunning, scenario]);
+}, [isRunning, run.current, scenario]);
+
 
 
     // ======================================
     // EXECUTION TIMER
     // ======================================
 
-    useEffect(() => {
-
-        if (!isRunning) return undefined;
-
-        const interval = setInterval(() => {
-
-            setRun((previous) => {
-
-                if (previous.status !== "running") {
-                    return previous;
-                }
-
-                return {
-                    ...previous,
-                    elapsed: Math.floor(
-                        (Date.now() - previous.startedAt) / 1000
-                    )
-                };
-
-            });
-
-        }, 250);
-
-
-        return () => clearInterval(interval);
-
-    }, [isRunning]);
+    
 
 
     // ======================================
