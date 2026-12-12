@@ -8,8 +8,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
-import { PROFILE, TYPED_ROLES, marqueeItems, projects, skillGroups, navItems } from "./portfolioData";
-import { useReveal, useTyped, useActiveSection, Counter } from "./shared";
+import { PROFILE, TYPED_ROLES, marqueeItems,  navItems } from "./portfolioData";
+import { useReveal, useTyped, useActiveSection } from "./shared";
 import About from "./pages/about";
 import Skills from "./pages/skill";
 import Projects from "./pages/projects";

@@ -10,7 +10,6 @@ import {
     FiCode,
     FiGrid,
     FiLayers,
-    FiActivity,
     FiTerminal,
     FiCheckCircle,
     FiGitBranch,

@@ -44,7 +44,6 @@ import {
     SiNginx,
     SiPrometheus,
     SiGrafana,
-    SiSonar,
     SiMongodb,
     SiMysql,
     SiPostgresql,

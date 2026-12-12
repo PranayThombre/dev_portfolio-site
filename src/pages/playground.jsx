@@ -7,8 +7,6 @@ import {
     FiGithub,
     FiCode,
     FiShield,
-    FiPackage,
-    FiCloud,
     FiActivity,
     FiCheckCircle,
     FiXCircle,
@@ -513,7 +511,7 @@ function PipelineTerminal({ run }) {
 
         }
 
-    }, [run.current, run.status]);
+    }, [ run.status]);
 
 
     return (
@@ -705,7 +703,7 @@ export default function Playground() {
 
         return () => clearTimeout(timer);
 
-    }, [isRunning, run.current, scenario]);
+    }, [isRunning, scenario]);
 
 
     // ======================================
