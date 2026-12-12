@@ -691,7 +691,7 @@ useEffect(() => {
 
     return () => clearTimeout(timer);
 
-}, [isRunning, run.current, scenario]);
+}, [isRunning, run, scenario]);
 
 
 
