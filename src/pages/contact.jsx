@@ -12,7 +12,7 @@ import {
   FiMessageSquare,
 } from "react-icons/fi";
 
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
 
 import { PROFILE } from "../portfolioData";
@@ -24,28 +24,48 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
 
   const sendEmail = async (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (sending) return;
+  if (sending) return;
 
-    const form = event.currentTarget;
-    setSending(true);
+  const form = event.currentTarget;
 
-    try {
-      await emailjs.sendForm("service_84ya0sq", "template_2pxhkac", form, {
-        publicKey: "63V66jHLLEbGjsSj0",
-      });
+  const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+  const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+  const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
-      toast.success("Message sent successfully!");
-      form.reset();
-    } catch (error) {
-      console.error("EmailJS error:", error.status, error.text);
+  if (!serviceId || !templateId || !publicKey) {
+    toast.error("Email service is not configured.");
+    return;
+  }
 
-      toast.error(error.text || "Unable to send message. Please try again.");
-    } finally {
-      setSending(false);
-    }
-  };
+  setSending(true);
+
+  try {
+    await emailjs.sendForm(
+      serviceId,
+      templateId,
+      form,
+      {
+        publicKey: publicKey,
+      }
+    );
+
+    toast.success("Message sent successfully!");
+    form.reset();
+
+  } catch (error) {
+    console.error("EmailJS error:", error);
+
+    toast.error(
+      error?.text ||
+      "Unable to send message. Please try again."
+    );
+
+  } finally {
+    setSending(false);
+  }
+};
 
   return (
     <section
